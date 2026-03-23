@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selamat Ulang Tahun 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap');
+
+body{
+  margin:0;
+  font-family:'Baloo 2',cursive;
+  overflow-x:hidden;
+
+  background:linear-gradient(-45deg,#ffd6e8,#ffe4f2,#fddcff,#ffd1dc);
+  background-size:400% 400%;
+  animation:bg 12s ease infinite;
+}
+
+/* BLUR BACKGROUND */
+body::before, body::after{
+  content:"";
+  position:fixed;
+  width:250px;
+  height:250px;
+  border-radius:50%;
+  filter:blur(90px);
+  z-index:-1;
+}
+body::before{background:#ff9acb; top:-80px; left:-80px;}
+body::after{background:#caa4ff; bottom:-80px; right:-80px;}
+
+/* PAGE */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:70px 20px;
+  text-align:center;
+  animation:fade .8s;
+}
+.page.active{display:block;}
+
+h1{
+  color:#ff4d88;
+  animation:glow 2s infinite alternate;
+}
+
+p{
+  color:#ff6fae;
+  max-width:320px;
+  margin:auto;
+  line-height:1.7;
+}
+
+/* CARD */
+.card{
+  background:rgba(255,255,255,.4);
+  backdrop-filter:blur(12px);
+  padding:25px;
+  border-radius:20px;
+  max-width:320px;
+  margin:auto;
+  box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+
+/* INPUT */
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  width:200px;
+  text-align:center;
+  margin-top:10px;
+}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#ff6fae,#ff4d88);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:.2s;
+}
+button:active{transform:scale(.95);}
+
+/* BUTTON AREA */
+.buttons{
+  position:relative;
+  height:180px;
+}
+
+/* TIDAK */
+.no{
+  position:absolute;
+}
+
+/* IYA DENYUT */
+.yes{
+  animation:heartbeat 1.2s infinite;
+}
+
+/* POP ANIMATION */
+@keyframes popIn{
+  0%{transform:scale(0);opacity:0;}
+  70%{transform:scale(1.2);opacity:1;}
+  100%{transform:scale(1);}
+}
+
+.showYes{
+  animation:popIn .4s ease;
+}
+
+/* HEART FLOAT */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  animation:rise linear infinite;
+}
+
+/* ANIMATIONS */
+@keyframes bg{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1;}
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px #ff9acb;}
+  to{text-shadow:0 0 25px #ff4d88;}
+}
+@keyframes rise{
+  to{transform:translateY(-110vh); opacity:0;}
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <h1>Selamat Ulang Tahun 💖</h1>
+  <div class="card">
+    <p>Masukin nama kamu dulu yaa 😳</p>
+    <input id="nama" placeholder="Nama kamu">
+    <br>
+    <button onclick="start()">Lanjut 💕</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <h1>Aku Sovand dan <span id="namaTampil"></span> 💝</h1>
+  <div class="card">
+    <p>
+      Aku cuma mau bilang…  
+      kamu itu spesial banget buat aku 💕  
+      makasih ya udah hadir di hidup aku.
+    </p>
+    <button onclick="next(3)">Lanjut 💗</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <h1>Pertanyaan 😳</h1>
+  <div class="card">
+    <p>kamu masih sayang gak sama aku? 💖</p>
+
+    <div class="buttons">
+      <!-- IYA SEMBUNYI -->
+      <button id="yesBtn" class="yes" style="display:none;" onclick="next(4)">
+        Iya Sayang 💕
+      </button>
+
+      <!-- TIDAK -->
+      <button class="no" id="noBtn">Tidak 🙈</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <h1>💖 Terima Kasih 💖</h1>
+  <div class="card">
+    <p>
+      Maaf ya cuman bisa bikin ini,  
+      nanti kalo ketemu ntar ku traktir :b,  
+      cepet besar ya 3 tahun lagi 💕
+    </p>
+  </div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+
+/* START */
+function start(){
+  const nama=document.getElementById("nama").value||"Kamu";
+  document.getElementById("namaTampil").innerText=nama;
+
+  music.play();
+  next(2);
+}
+
+/* PINDAH HALAMAN */
+function next(n){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById("p"+n).classList.add("active");
+}
+
+/* BUTTON LOGIC */
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+noBtn.addEventListener("click", ()=>{
+  const parent=document.querySelector(".buttons");
+
+  const maxX=parent.clientWidth-noBtn.clientWidth;
+  const maxY=parent.clientHeight-noBtn.clientHeight;
+
+  const x=Math.random()*maxX;
+  const y=Math.random()*maxY;
+
+  /* TIDAK PINDAH */
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+
+  /* MUNCULKAN IYA + ANIMASI */
+  yesBtn.style.display="inline-block";
+  yesBtn.classList.add("showYes");
+
+  setTimeout(()=>{
+    yesBtn.classList.remove("showYes");
+  },400);
+});
+
+/* FLOATING HEART */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText=["💖","💕","✨"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=3+Math.random()*3+"s";
+
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
